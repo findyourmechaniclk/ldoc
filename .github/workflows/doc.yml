@@ -26,6 +26,14 @@ jobs:
       with:
         luaRocksVersion: "3.13.0"
 
+    - name: Cache LuaRocks dependencies
+      uses: actions/cache@v4
+      with:
+        path: ~/.luarocks
+        key: ${{ runner.os }}-luarocks-${{ hashFiles('ldoc-dev-1.rockspec') }}
+        restore-keys: |
+          ${{ runner.os }}-luarocks-
+
     - name: Setup dependencies
       run: luarocks install --only-deps ldoc-dev-1.rockspec
 
